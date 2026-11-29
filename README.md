@@ -57,7 +57,7 @@ From [docs/site/CLAIMS.md](docs/site/CLAIMS.md), which the website and film foll
 
 ## How AI is used
 
-- **In the product:** Claude (`claude-haiku-5-5`, set by `ANTHROPIC_MODEL`) reads each photo and returns a checked, structured answer. Its output never decides routing on its own, never claims a diagnosis, and a person can always override it. Real triage on the public demo is capped per visitor and per day.
+- **In the product:** Claude (`claude-haiku-5-5`, set by `ANTHROPIC_MODEL`) reads each photo and returns a checked, structured answer. It also reads free text and voice-note words in English, Hindi, Marathi and Konkani (a bite to a person or an animal, an animal emergency described before any photo), with keyword rules as the fallback ([eval/text](eval/text)). Its output never decides routing on its own, never claims a diagnosis, and a person can always override it. Real triage on the public demo is capped per visitor and per day.
 - **In building it:** the code, tests and documents were written with AI help (Claude Code), reviewed by the team and checked by the test suite. The demo film's narration was generated with Gemini text-to-speech.
 
 ## Deployment

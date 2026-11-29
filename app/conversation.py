@@ -28,6 +28,7 @@ from app.cases.state_machine import InvalidTransition
 from app.channels.base import Button, ChannelAdapter, InboundMessage, Outbound, deliver
 from app.routing import dedup, dispatch
 from app.routing.flow import RoutingOutcome, route_case
+from app.triage import text as text_reader
 from app.triage.flow import triage_case
 from app.triage.service import Triager
 
@@ -45,6 +46,21 @@ async def _send(
 ) -> None:
     """Send one message. A failure is logged, never raised: it must not stop a case."""
     await deliver(channel, [Outbound(to=to, text=text, request_location=request_location)])
+
+
+async def _understand(text: str) -> str | None:
+    """What free words mean: "person", "animal" or "unclear" (a bite), "emergency", "greeting",
+    "other", or None (no bite mentioned, by the keyword rules alone).
+
+    Claude reads the words when it can (app/triage/text.py); the keyword rules are the
+    fallback and are never overruled on a bite to a person.
+    """
+    rule_kind = bites.bite_kind(text)
+    reader = text_reader.get_reader()
+    if reader is None:
+        return rule_kind
+    decision = text_reader.interpret(rule_kind, await reader.read(text))
+    return rule_kind if decision == "rules" else decision
 
 
 async def handle_inbound(
@@ -150,6 +166,7 @@ async def handle_inbound(
 
     if result is None:
         text = (message.text or "").strip()
+        kind: str | None = None  # what the words mean, once _understand has read them
         # Speech services add full stops: a spoken "Book." must still mean BOOK.
         command = text.strip(" .!?") if message.kind == "voice" else text
         language_key = contacts.handle_text(session, number, command) if is_words else None
@@ -166,7 +183,7 @@ async def handle_inbound(
             contacts.close_menu(session, number)  # from here on a number is for BOOK
             session.commit()
             await deliver(channel, outbox)
-        elif is_words and text and (kind := bites.bite_kind(text)) is not None:
+        elif is_words and text and (kind := await _understand(text)) in ("person", "animal", "unclear"):
             spoken = message.kind == "voice"
             language = message.language if spoken else None
             if kind == "person":
@@ -197,6 +214,14 @@ async def handle_inbound(
                         )
                     ],
                 )
+        elif is_words and kind == "emergency":
+            # An animal in trouble, described in words before any photo or location
+            # ("a cow hit by a car near Mapusa market"): start the report with them.
+            spoken = message.kind == "voice"
+            result = intake.add_note(session, number, text, message.language if spoken else None, spoken=spoken)
+            noted = True
+        elif is_words and kind == "greeting":
+            await reply("welcome")
         elif message.kind == "voice" and text.lower().strip(" .!।") not in GREETINGS:
             # A spoken description of the animal: keep it with the report.
             result = intake.add_note(session, number, text, message.language)
