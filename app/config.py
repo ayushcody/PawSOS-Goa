@@ -71,6 +71,10 @@ class Settings(BaseSettings):
     # How long one triage call may take. There is one retry, so a photo can hold
     # up the first team alert for at most twice this (app/triage/flow.py).
     triage_timeout_seconds: float = 15.0
+    # How hard the model thinks about each photo. Empty = the model's own default.
+    # Claude Haiku 5.5 does not accept a fixed temperature, so this is the setting
+    # that trades consistency, speed and cost. Choose it with app/triage/evaluation.py.
+    triage_effort: Literal["", "low", "medium", "high", "xhigh", "max"] = ""
 
     # Public demo (app/sandbox): each visitor gets private invented numbers.
     # Signs the visitor's cookie. Empty = a new random key each start (visitors lose their sandbox on restart).
