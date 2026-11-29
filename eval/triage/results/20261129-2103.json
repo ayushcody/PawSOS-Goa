@@ -1,0 +1,322 @@
+{
+  "model": "claude-haiku-5-5",
+  "summary": {
+    "low": {
+      "runs": 5,
+      "failed_runs": 0,
+      "failure_pct": 0.0,
+      "species_accuracy_pct": 100.0,
+      "species_scored_runs": 5,
+      "urgency_exact_pct": null,
+      "urgency_within_one_pct": null,
+      "under_triage_pct": null,
+      "over_triage_pct": null,
+      "urgency_scored_runs": 0,
+      "animal_visible_accuracy_pct": 100.0,
+      "photos_with_identical_urgency_pct": 100.0,
+      "mean_run_agreement_pct": 100.0,
+      "photos_checked_for_consistency": 1,
+      "seconds_p50": 3.93,
+      "seconds_p90": 4.65,
+      "cost_usd": 0.00255,
+      "cost_per_photo_usd": 0.000509
+    },
+    "medium": {
+      "runs": 5,
+      "failed_runs": 0,
+      "failure_pct": 0.0,
+      "species_accuracy_pct": 100.0,
+      "species_scored_runs": 5,
+      "urgency_exact_pct": null,
+      "urgency_within_one_pct": null,
+      "under_triage_pct": null,
+      "over_triage_pct": null,
+      "urgency_scored_runs": 0,
+      "animal_visible_accuracy_pct": 100.0,
+      "photos_with_identical_urgency_pct": 100.0,
+      "mean_run_agreement_pct": 100.0,
+      "photos_checked_for_consistency": 1,
+      "seconds_p50": 3.76,
+      "seconds_p90": 3.93,
+      "cost_usd": 0.00264,
+      "cost_per_photo_usd": 0.000528
+    },
+    "high": {
+      "runs": 5,
+      "failed_runs": 0,
+      "failure_pct": 0.0,
+      "species_accuracy_pct": 100.0,
+      "species_scored_runs": 5,
+      "urgency_exact_pct": null,
+      "urgency_within_one_pct": null,
+      "under_triage_pct": null,
+      "over_triage_pct": null,
+      "urgency_scored_runs": 0,
+      "animal_visible_accuracy_pct": 100.0,
+      "photos_with_identical_urgency_pct": 100.0,
+      "mean_run_agreement_pct": 100.0,
+      "photos_checked_for_consistency": 1,
+      "seconds_p50": 4.22,
+      "seconds_p90": 5.54,
+      "cost_usd": 0.003,
+      "cost_per_photo_usd": 0.000601
+    }
+  },
+  "runs": [
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "low",
+      "ok": true,
+      "seconds": 4.651333500049077,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and do not approach or touch the dog.",
+        "Keep children and other animals back, and if the dog is near the road, warn traffic only if it is safe for you to do so.",
+        "Stay nearby and keep the dog in sight, speaking softly and avoiding sudden movements, until the rescue team arrives."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 450,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "low",
+      "ok": true,
+      "seconds": 3.6249133750097826,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and watch the dog from where you are, without approaching it.",
+        "Keep people, children and other pets back, and warn traffic slowly if the dog is close to the road and it is safe to do so.",
+        "Leave a bowl of water a few steps away and stay nearby until the rescue team arrives."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 434,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "low",
+      "ok": true,
+      "seconds": 4.145229167013895,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep people, children and other pets back from the dog.",
+        "Watch from a distance and do not approach, touch or try to move the dog.",
+        "If it is safe, leave a bowl of water nearby and wait for a rescue team to arrive."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 580,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "low",
+      "ok": true,
+      "seconds": 3.9259191249730065,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and do not approach or touch the dog.",
+        "Keep children and other pets away, and if it is safe, slow or warn traffic near the dog.",
+        "Stay nearby and keep the dog in sight while the rescue team is alerted, speaking softly if you need to talk to it."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 542,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "low",
+      "ok": true,
+      "seconds": 3.2757868750486523,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep children and other pets away from the dog.",
+        "Stay nearby and keep the dog in sight, and speak softly if you need to get its attention.",
+        "If it is safe for you to do so, warn passing traffic and keep people from walking too close to the dog."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 419,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "medium",
+      "ok": true,
+      "seconds": 3.81727487500757,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep people, children and other pets away from the dog.",
+        "If it is safe to do so, warn passing traffic so the dog is not hit.",
+        "Stay nearby and keep the dog in sight, speaking softly, until the rescue team arrives."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 554,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "medium",
+      "ok": true,
+      "seconds": 3.761217499966733,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and do not approach or touch the dog.",
+        "Keep people, children and other pets well back from it.",
+        "If it is safe, watch from a distance and stay nearby so the rescue team can find it, and warn any traffic if the dog moves toward the road."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 470,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "medium",
+      "ok": true,
+      "seconds": 3.7231063750223257,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep people, children and other pets back from the dog.",
+        "If it is safe to do so, warn passing traffic from a distance so the dog is not startled into the road.",
+        "Stay nearby and keep the dog in sight, and do not approach or touch it while you wait for the rescue team."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 543,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "medium",
+      "ok": true,
+      "seconds": 3.9289622079813853,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep children and other pets away from the dog.",
+        "Stay nearby and keep the dog in sight, and speak softly if you approach at all.",
+        "If the dog moves toward the road and it is safe for you to do so, warn or slow nearby traffic."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 530,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "medium",
+      "ok": true,
+      "seconds": 3.479679749987554,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep people, children and other pets back from the dog.",
+        "Watch from nearby and keep the dog in sight, and do not approach or touch it.",
+        "If it is safe, speak softly and move slowly so you do not startle it."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 517,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "high",
+      "ok": true,
+      "seconds": 4.405776416009758,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and do not approach or touch the dog.",
+        "Keep people, children and other pets back, and keep an eye on the dog from where you are.",
+        "If the dog is near traffic and it is safe to do so, warn passing vehicles, and leave a bowl of water nearby without going close."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 663,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "high",
+      "ok": true,
+      "seconds": 4.218840500048827,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and do not approach or touch the dog.",
+        "Keep people, children and other pets away, and stay nearby to keep the dog in sight.",
+        "If it is safe to do so, warn passing traffic and leave a bowl of water a few steps away without going closer."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 667,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "high",
+      "ok": true,
+      "seconds": 3.587411915999837,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and do not touch or approach the dog.",
+        "Keep people, children and other pets back, and warn traffic slowly if the dog is close to the road and it is safe to do so.",
+        "Stay nearby and keep the dog in sight while the rescue team is on the way."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 554,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "high",
+      "ok": true,
+      "seconds": 3.8979654170107096,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep people, children and other pets away from the dog.",
+        "If it is safe, stay nearby and keep the dog in sight without approaching or touching it.",
+        "Speak softly and avoid sudden movements while the rescue team is on the way."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 580,
+      "error": ""
+    },
+    {
+      "file": "street_dog_01.jpg",
+      "effort": "high",
+      "ok": true,
+      "seconds": 5.536212459031958,
+      "species": "dog",
+      "urgency": "medium",
+      "animal_visible": true,
+      "first_aid": [
+        "Keep a safe distance and keep people, children and other pets back from the dog.",
+        "Stay nearby and keep the dog in sight, and do not approach or touch it.",
+        "If the dog gets up and moves toward the road or looks distressed, call PawSOS again with a new photo."
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 875,
+      "error": ""
+    }
+  ]
+}

@@ -41,10 +41,18 @@ class Triager(Protocol):
 
 class ClaudeTriager:
     def __init__(
-        self, client: anthropic.AsyncAnthropic, model: str, timeout: float | None = None
+        self,
+        client: anthropic.AsyncAnthropic,
+        model: str,
+        timeout: float | None = None,
+        effort: str | None = None,
     ) -> None:
         self._client = client
         self._model = model
+        # None or "" = the model's default effort.
+        self._effort = effort or None
+        # The last successful call's token usage, for the evaluation script.
+        self.last_usage: tuple[int, int] | None = None
         # Seconds one call may take, enforced here as well as in the client:
         # the client's timeout is per read, not for the whole answer.
         self._timeout = get_settings().triage_timeout_seconds if timeout is None else timeout
@@ -56,6 +64,7 @@ class ClaudeTriager:
             raise TriageUnavailable(str(error)) from error
         encoded = base64.standard_b64encode(jpeg).decode("ascii")
 
+        extra: dict = {"output_config": {"effort": self._effort}} if self._effort else {}
         problem = "no valid reply"
         for attempt in range(1, ATTEMPTS + 1):
             try:
@@ -81,6 +90,7 @@ class ClaudeTriager:
                             }
                         ],
                         output_format=TriageResult,
+                        **extra,
                     )
             except (TimeoutError, anthropic.APITimeoutError):
                 log.warning("Triage: no answer within %s s on attempt %s.", self._timeout, attempt)
@@ -108,6 +118,7 @@ class ClaudeTriager:
             # What the call used, so spending can be added up from the log.
             usage = getattr(response, "usage", None)
             if usage is not None:
+                self.last_usage = (usage.input_tokens, usage.output_tokens)
                 log.info(
                     "Triage: %s used %s input and %s output tokens.",
                     self._model, usage.input_tokens, usage.output_tokens,
@@ -137,4 +148,7 @@ def get_triager() -> Triager | None:
     client = anthropic.AsyncAnthropic(
         api_key=settings.anthropic_api_key, timeout=settings.triage_timeout_seconds, max_retries=0
     )
-    return ClaudeTriager(client, settings.anthropic_model, timeout=settings.triage_timeout_seconds)
+    return ClaudeTriager(
+        client, settings.anthropic_model,
+        timeout=settings.triage_timeout_seconds, effort=settings.triage_effort,
+    )
