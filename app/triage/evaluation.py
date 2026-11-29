@@ -192,8 +192,8 @@ def report(results: dict[str, dict], labels: list[Label], model: str, runs: int)
         "|---|" + "---|" * len(efforts),
     ]
     lines += [f"| {name} | " + " | ".join(fn(results[e]) for e in efforts) + " |" for name, fn in rows]
-    lines += ["", "Percentages show the number of runs or photos they are based on in brackets. "
-              "A figure from fewer than about 30 photos is a sign, not a measurement."]
+    lines += ["", ("Percentages show the number of runs or photos they are based on in brackets. "
+                   "A figure from fewer than about 30 photos is a sign, not a measurement.")]
     return "\n".join(lines) + "\n"
 
 

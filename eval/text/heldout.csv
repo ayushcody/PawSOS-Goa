@@ -1,0 +1,16 @@
+text,expected,language,note
+my daughter was nipped by a dog at the beach,bite_person,en,"nipped", not in any word list
+dog ne mere bhai ko kaat diya,bite_person,hi-Latn,
+amchya ghara samor kutryane ek mulga chavla,bite_person,mr-Latn,
+मांजराने माझ्या हाताला ओरबाडले,bite_person,mr,cat scratched my hand
+a monkey grabbed my bag and bit my finger,bite_person,en,
+the puppy got bitten by a bigger dog,bite_animal,en,
+a calf is stuck in the gutter near Miramar,animal_emergency,en,
+bird with a broken wing on my balcony,animal_emergency,en,
+ek kutra gadi khali ailo ani khub ghayal zala,animal_emergency,kok-Latn,
+there is a big snake near the school gate,animal_emergency,en,
+dog is foaming at the mouth and attacking other dogs,animal_emergency,en,
+good morning,greeting,en,
+dhanyavaad,greeting,hi-Latn,
+can I adopt a puppy from you,other,en,
+my dog bites his toys all day,other,en,trap: a bite word, nobody hurt

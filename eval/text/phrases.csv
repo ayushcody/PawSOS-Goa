@@ -1,0 +1,28 @@
+text,expected,language,note
+a dog bit me near the bus stand,bite_person,en,
+my son got bitten by a stray dog on his leg,bite_person,en,
+dog bit my neighbour's kid,bite_person,en,
+a street dog scratched my hand and it is bleeding,bite_person,en,scratch counts as a bite exposure
+mujhe kutte ne kaat liya,bite_person,hi-Latn,
+मुझे कुत्ते ने काट लिया,bite_person,hi,
+मला कुत्रा चावला,bite_person,mr,
+maka sunyan chavlo,bite_person,kok-Latn,
+म्हाका सुण्यान चावलो,bite_person,kok,
+a dog bit my cat and she is bleeding,bite_animal,en,
+two dogs fought and one is badly bitten on the neck,bite_animal,en,
+there was a bite,bite_unclear,en,
+something bit near the temple,bite_unclear,en,
+there is a cow hit by a car near Mapusa market,animal_emergency,en,
+injured puppy stuck in a drain behind the school,animal_emergency,en,
+a dog is lying on the road and not moving,animal_emergency,en,
+"the dog might bite, it is injured and very scared",animal_emergency,en,trap: bite word but nobody bitten
+sadak par ek gaay ghayal padi hai,animal_emergency,hi-Latn,
+रस्त्यावर एक जखमी कुत्रा आहे,animal_emergency,mr,
+rasta ar ek gaay jakhmi poddla,animal_emergency,kok-Latn,
+a snake is inside our kitchen,animal_emergency,en,
+hello,greeting,en,
+thank you so much,greeting,en,
+namaskar,greeting,hi-Latn,
+I am a bit worried about the strays in my lane,other,en,trap: "a bit"
+when is the next sterilisation camp,other,en,
+who runs this service,other,en,
