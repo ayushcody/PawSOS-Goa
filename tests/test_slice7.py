@@ -24,7 +24,7 @@ from app.jobs.scheduler import run_reminders
 GOA = ZoneInfo("Asia/Kolkata")
 OWNER = "+910000000001"
 SEED = Path(__file__).parent.parent / "seed"
-CALENDARS = "mapusa-2026-11-28=mapusa-cal@example.test,canacona-2026-11-29=canacona-cal@example.test"
+CALENDARS = "mapusa-2027-01-30=mapusa-cal@example.test,canacona-2027-01-31=canacona-cal@example.test"
 
 
 def goa(year, month, day, hour=12, minute=0) -> datetime:
@@ -33,7 +33,7 @@ def goa(year, month, day, hour=12, minute=0) -> datetime:
 
 @pytest.fixture(autouse=True)
 def a_week_before_the_camps(clock):
-    clock.set(goa(2026, 11, 20))
+    clock.set(goa(2027, 1, 22))
 
 
 class FakeCalendar:
@@ -79,8 +79,8 @@ def book_mapusa_10am(client, number=OWNER) -> None:
 def test_book_lists_the_upcoming_camps_soonest_first(client, seeded):
     say(client, "book")
     reply = last_reply(client)
-    assert "1. Mapusa: sterilisation and vaccination, Sat 28 Nov." in reply
-    assert "2. Canacona: sterilisation and vaccination, Sun 29 Nov." in reply
+    assert "1. Mapusa: sterilisation and vaccination, Sat 30 Jan." in reply
+    assert "2. Canacona: sterilisation and vaccination, Sun 31 Jan." in reply
     assert "CANCEL" in reply
 
 
@@ -88,7 +88,7 @@ def test_choosing_a_camp_lists_its_free_slots(client, seeded):
     say(client, "BOOK")
     say(client, "2")
     reply = last_reply(client)
-    assert "Canacona sterilisation and vaccination camp (demo), Sun 29 Nov" in reply
+    assert "Canacona sterilisation and vaccination camp (demo), Sun 31 Jan" in reply
     assert reply.count("(5 places left)") == 3
 
 
@@ -98,14 +98,14 @@ def test_choosing_a_slot_books_it_and_confirms(client, seeded):
     booking = seeded.scalars(select(Booking)).one()
     assert booking.reference == "BK-0001"
     assert booking.owner_number == OWNER
-    assert booking.slot.starts_at == goa(2026, 11, 28, 10)
+    assert booking.slot.starts_at == goa(2027, 1, 30, 10)
 
     reply = last_reply(client)
-    assert "BK-0001" in reply and "Sat 28 Nov" in reply
+    assert "BK-0001" in reply and "Sat 30 Jan" in reply
     assert "Municipal market ground, Mapusa (placeholder venue)" in reply
 
     event = seeded.scalars(select(Event).where(Event.type == "booking_created")).one()
-    assert event.data == {"booking": "BK-0001", "camp": "mapusa-2026-11-28", "calendar_synced": False}
+    assert event.data == {"booking": "BK-0001", "camp": "mapusa-2027-01-30", "calendar_synced": False}
 
 
 def test_a_booked_place_is_no_longer_free(client, seeded):
@@ -176,7 +176,7 @@ def test_the_last_place_goes_to_whoever_asks_first(client, seeded):
 
 
 def test_camps_that_have_passed_are_not_offered(client, seeded, clock):
-    clock.set(goa(2026, 11, 30))
+    clock.set(goa(2027, 2, 1))
     say(client, "BOOK")
     assert last_reply(client) == messages.render("book_no_camps")
 
@@ -190,7 +190,7 @@ def test_a_booking_goes_on_that_camps_calendar(client, seeded, calendar):
     (event,) = calendar.events
     assert event["calendar_id"] == "mapusa-cal@example.test"
     assert event["summary"] == "PawSOS booking BK-0001"
-    assert event["start"] == goa(2026, 11, 28, 10) and event["end"] == goa(2026, 11, 28, 11)
+    assert event["start"] == goa(2027, 1, 30, 10) and event["end"] == goa(2027, 1, 30, 11)
     assert seeded.scalars(select(Booking)).one().calendar_event_id == "event-1"
 
 
@@ -225,11 +225,11 @@ def test_a_reminder_goes_out_once_in_the_last_24_hours(app, client, seeded, cloc
     book_mapusa_10am(client)
     confirmation = last_reply(client)
 
-    clock.set(goa(2026, 11, 27, 9, 0))  # 25 hours before: too early
+    clock.set(goa(2027, 1, 29, 9, 0))  # 25 hours before: too early
     asyncio.run(run_reminders(app.state.simulator))
     assert last_reply(client) == confirmation
 
-    clock.set(goa(2026, 11, 27, 10, 30))  # 23.5 hours before
+    clock.set(goa(2027, 1, 29, 10, 30))  # 23.5 hours before
     asyncio.run(run_reminders(app.state.simulator))
     reminder = last_reply(client)
     assert reminder.startswith("Reminder:") and "BK-0001" in reminder
@@ -242,7 +242,7 @@ def test_a_reminder_goes_out_once_in_the_last_24_hours(app, client, seeded, cloc
 def test_no_reminder_after_the_slot_has_started(app, client, seeded, clock):
     book_mapusa_10am(client)
     confirmation = last_reply(client)
-    clock.set(goa(2026, 11, 28, 10, 5))
+    clock.set(goa(2027, 1, 30, 10, 5))
     asyncio.run(run_reminders(app.state.simulator))
     assert last_reply(client) == confirmation
 
@@ -263,6 +263,6 @@ def test_format_date():
 
 @pytest.mark.skip(reason="TODO(me): improve format_time_range() in app/booking/flow.py")
 def test_format_time_range():
-    assert format_time_range(goa(2026, 11, 28, 9), goa(2026, 11, 28, 10)) == "9:00 am to 10:00 am"
-    assert format_time_range(goa(2026, 11, 28, 12), goa(2026, 11, 28, 13)) == "12:00 pm to 1:00 pm"
-    assert format_time_range(goa(2026, 11, 28, 16, 30), goa(2026, 11, 28, 17)) == "4:30 pm to 5:00 pm"
+    assert format_time_range(goa(2027, 1, 30, 9), goa(2027, 1, 30, 10)) == "9:00 am to 10:00 am"
+    assert format_time_range(goa(2027, 1, 30, 12), goa(2027, 1, 30, 13)) == "12:00 pm to 1:00 pm"
+    assert format_time_range(goa(2027, 1, 30, 16, 30), goa(2027, 1, 30, 17)) == "4:30 pm to 5:00 pm"

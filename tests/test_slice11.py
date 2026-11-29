@@ -62,7 +62,7 @@ def test_reset_clears_activity_keeps_reference_data_and_reloads_demo(seeded):
 
 
 def test_a_wide_reminder_window_reminds_soon_after_booking(app, client, seeded, clock, monkeypatch):
-    clock.set(datetime(2026, 11, 20, 12, 0, tzinfo=GOA))  # eight days before the Mapusa camp
+    clock.set(datetime(2027, 1, 22, 12, 0, tzinfo=GOA))  # eight days before the Mapusa camp
     for word in ("BOOK", "1", "2"):
         say(client, word)
     assert seeded.scalars(select(Booking)).one().reminder_sent_at is None
